@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draftfall — a roguelike draft battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>DRAFT<span>FALL</span></h1>
+    <div id="hud-top">
+      <span id="wave-label">Wave –</span>
+      <span id="synergy-label" title="Active synergies"></span>
+      <button id="btn-pause" title="Pause (P)">⏸</button>
+      <button id="btn-mute" title="Mute (M)">🔊</button>
+      <button id="btn-help" title="How to play">?</button>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- Title -->
+    <div id="screen-title" class="overlay">
+      <h2>DRAFTFALL</h2>
+      <p class="tag">Draft from pools that <em>run dry</em>. Fight waves that don't.</p>
+      <p class="sub">Every pick drains its pool forever. Off-pool picks hit softer alone — but build synergy. Exhaust a pool and your whole squad surges. Survive 5 waves and slay the Draftlord.</p>
+      <button id="btn-start" class="big">▶ Start Run</button>
+      <p class="keys">Draft: click or 1/2/3 · Abilities: Q Nova · W Mend · P pause · M mute</p>
+    </div>
+
+    <!-- Tutorial -->
+    <div id="screen-tutorial" class="overlay hidden">
+      <h2>How to play (30 seconds)</h2>
+      <ol>
+        <li><b>Draft</b> — pick 1 of 3 cards. Each pick permanently drains that card's pool. Watch the pool bars: when a pool empties, it's gone.</li>
+        <li><b>Off-pool picks</b> (different colour from your main pool) start weaker but each adds <b>+4% squad damage</b>. One unit from every pool = <b>Triad +12%</b>.</li>
+        <li><b>Battle</b> — your squad fights on its own. You command two abilities: <b>Q Nova Blast</b> (hits everything) and <b>W Mend</b> (heals everyone). Time them.</li>
+        <li><b>Survive</b> 5 waves, then kill <b>the Draftlord</b>. Fallen units revive between waves at 40% HP.</li>
+      </ol>
+      <button id="btn-tutorial-go" class="big">Draft my squad →</button>
+    </div>
+
+    <!-- Draft -->
+    <div id="screen-draft" class="overlay hidden">
+      <h2 id="draft-title">Draft</h2>
+      <p id="draft-sub" class="sub"></p>
+      <div id="pool-bars"></div>
+      <div id="draft-cards"></div>
+      <p class="keys">Click a card or press 1 · 2 · 3</p>
+    </div>
+
+    <!-- End screens -->
+    <div id="screen-end" class="overlay hidden">
+      <h2 id="end-title">Victory</h2>
+      <p id="end-sub" class="sub"></p>
+      <div id="end-stats"></div>
+      <button id="btn-restart" class="big">↻ New Run</button>
+    </div>
+
+    <div id="banner" class="hidden"></div>
+  </div>
+
+  <footer>
+    <div id="abilities">
+      <button id="btn-nova" class="ability"><b>Q</b> Nova Blast<span class="cd"></span></button>
+      <button id="btn-mend" class="ability"><b>W</b> Mend<span class="cd"></span></button>
+    </div>
+    <div id="squad-bar" title="Your squad"></div>
+  </footer>
+</div>
+<script src="logic.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
