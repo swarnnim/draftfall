@@ -94,7 +94,7 @@
         triadHint(c) +
         '</div>';
     }).join('');
-    $('draft-cards').innerHTML += '<button id="btn-reroll" class="card" style="text-align:center;justify-content:center" ' + (rerolls > 0 ? '' : 'disabled') + '>↻ Reroll offers (R)<br><span style="font-size:12px;color:#8b96bd">' + rerolls + ' left this draft</span></button>';
+    $('draft-cards').innerHTML += '<button id="btn-reroll" class="card" style="text-align:center;justify-content:center" ' + (rerolls > 0 ? '' : 'disabled') + '>Reroll offers (R)<br><span style="font-size:12px;color:#8b96bd">' + rerolls + ' left this draft</span></button>';
     const rb = $('btn-reroll'); if (rb) rb.addEventListener('click', reroll);
     document.querySelectorAll('.card[data-i]').forEach(el => {
       el.addEventListener('click', () => pick(+el.dataset.i));
@@ -253,11 +253,11 @@
     if (!run || !run.battle) return;
     run.battle.events.forEach(ev => {
       if (ev.type === 'hit') {
-        floaters.push({ x: ev.x - 8, y: ev.y, text: '-' + ev.amount, color: ev.nova ? '#ffb340' : (ev.side === 'player' ? '#ffd9a0' : '#ff8f98'), life: 0.8, big: !!ev.nova });
+        floaters.push({ x: ev.x - 8 + (Math.random() * 36 - 18), y: ev.y + (Math.random() * 10 - 5), text: '-' + ev.amount, color: ev.nova ? '#ffb340' : (ev.side === 'player' ? '#ffd9a0' : '#ff8f98'), life: 0.8, big: !!ev.nova });
         if (ev.ranged && ev.fromX !== undefined) tracers.push({ x1: ev.fromX, y1: ev.fromY, x2: ev.x, y2: ev.y + 18, life: 0.18, color: ev.nova ? '#ffb340' : '#cfe6ff' });
         SFX.hit();
       } else if (ev.type === 'heal') {
-        floaters.push({ x: ev.x - 8, y: ev.y, text: '+' + ev.amount, color: '#5fd35f', life: 0.8 });
+        floaters.push({ x: ev.x - 8 + (Math.random() * 36 - 18), y: ev.y + (Math.random() * 10 - 5), text: '+' + ev.amount, color: '#5fd35f', life: 0.8 });
         if (ev.fromX !== undefined) tracers.push({ x1: ev.fromX, y1: ev.fromY, x2: ev.x, y2: ev.y + 20, life: 0.18, color: '#5fd35f' });
       } else if (ev.type === 'death') {
         SFX.death(); if (ev.boss) shake = 14;
@@ -279,7 +279,7 @@
         const step = 1 / 30;
         while (acc >= step) { L.battleTick(run, step); acc -= step; if (run.state !== 'battle') break; }
         consumeEvents();
-        if (run.state === 'draft') { banner('WAVE CLEARED!', 1200); setTimeout(() => { if (run.state === 'draft') openDraft('Draft — reinforce your squad'); }, 900); }
+        if (run.state === 'draft') { banner('WAVE CLEARED!', 900); setTimeout(() => { if (run.state === 'draft') openDraft('Draft — reinforce your squad'); }, 1100); }
         else if (run.state === 'victory') endRun(true);
         else if (run.state === 'defeat') endRun(false);
         renderSquadBar();

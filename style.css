@@ -1,11 +1,11 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: #0b0e1a; color: #e8ecf8; font-family: "Segoe UI", system-ui, sans-serif; display: flex; justify-content: center; padding: 12px; }
 #wrap { width: 960px; max-width: 100%; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 6px 2px; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 6px 2px; flex-wrap: wrap; }
 h1 { font-size: 26px; letter-spacing: 3px; } h1 span { color: #ffb340; }
 #hud-top { display: flex; gap: 8px; align-items: center; font-size: 14px; }
 #wave-label { font-weight: 700; color: #9fd8ff; }
-#synergy-label { color: #b7f0b1; font-size: 12px; max-width: 420px; }
+#synergy-label { color: #b7f0b1; font-size: 12px; max-width: 420px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 button { background: #1b2340; color: #e8ecf8; border: 1px solid #3a4670; border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
 button:hover { background: #26315c; }
 button.big { font-size: 18px; padding: 12px 28px; background: #ffb340; color: #20160a; border: none; font-weight: 800; margin-top: 14px; }
@@ -37,7 +37,7 @@ canvas { width: 100%; display: block; border-radius: 12px; border: 1px solid #2a
 .card.rarity-rare { border-color: #4da3ff; } .card.rarity-epic { border-color: #c05cff; box-shadow: 0 0 14px rgba(192,92,255,.35); }
 footer { display: flex; justify-content: space-between; align-items: center; padding: 8px 2px; gap: 12px; }
 #abilities { display: flex; gap: 10px; }
-.ability { position: relative; overflow: hidden; font-size: 15px; padding: 10px 16px; }
+.ability { position: relative; overflow: hidden; font-size: 15px; padding: 10px 16px; white-space: nowrap; }
 .ability b { color: #ffb340; margin-right: 6px; }
 .ability .cd { position: absolute; left: 0; bottom: 0; height: 4px; background: #ffb340; width: 0%; }
 .ability.ready { border-color: #ffb340; }

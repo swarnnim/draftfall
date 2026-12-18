@@ -58,3 +58,35 @@ performance, visual fidelity. Each flaw below was found, fixed, and re-verified
 - `node tests/smoke.js` — headless DOM-shim playthrough: title → tutorial →
   draft → battle → abilities → pause/mute → end screen → restart, no errors.
 - `node tests/backtest.js 300` — balance numbers above.
+
+## 18 Dec 2026 — final polish pass (real-browser playtest, 5 runs)
+
+Playtested live at swarnnim.github.io/draftfall (GitHub Pages enabled from
+the `main` branch). All 5 runs ended on waves 3–4; no run reached the boss.
+Flaws found → fixes applied (all re-verified: 19 tests green, smoke green,
+backtest below):
+
+1. **Wave 3–4 wall too steep for real players.** Backtest said greedy wins
+   54%, but a real player lost 5/5 by wave 4 — squads wiped in seconds and
+   the boss was never seen. *Fix:* post-wave revive raised 40% → 50% HP
+   (tutorial text updated). Deliberately the ONLY difficulty change: three
+   stronger easings were tried and reverted because they trivialised the
+   game (greedy 85–94% with scaling + count-cap + recovery + Nova-CD
+   changes). Final backtest: greedy 56.3%, focus 49.3%, random 31.7% —
+   still skill-decided, slightly kinder to wiped squads.
+2. **↻ glyph rendered as tofu** in the reroll button and "New Run" button.
+   *Fix:* glyph removed, plain text labels.
+3. **Damage numbers piled into an unreadable stack** when units clustered.
+   *Fix:* random ±18px x / ±5px y jitter on hit and heal floaters.
+4. **"WAVE CLEARED!" banner overlapped the draft overlay** (banner 1200ms,
+   draft opened at 900ms). *Fix:* banner 900ms, draft opens at 1100ms.
+5. **Synergy line wrapped mid-token** ("(dmg)" dangling) and ability labels
+   wrapped ("Lv1" on a second line). *Fix:* synergy strings shortened
+   ("Wild synergy x3 +12%"), label set nowrap + ellipsis (full text in
+   title tooltip); ability buttons nowrap; header wraps on narrow screens.
+6. **Narrow-window readability was unverified** (browser window fixed at
+   1920px). Canvas already scales (`width: 100%`, intrinsic 960×540 ratio);
+   header now wraps. Re-check at 800px in the second playtest round.
+
+Revised scores: Creativity 8, Depth 7, Fun 8 (boss now reachable, wall
+slightly kinder), Performance 9, Visual fidelity 7 (tofu + overlap fixes).

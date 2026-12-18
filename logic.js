@@ -129,10 +129,10 @@
     if (syn.focusPool) syn.active.push('Focus: ' + syn.focusPool + ' +20% dmg');
     // Off-pool synergy stacks: +4% each, cap 5
     const stacks = Math.min(run.offPoolPicks, 5);
-    if (stacks > 0) { syn.dmgMult += 0.04 * stacks; syn.active.push('Wild synergy x' + stacks + ' (+' + (4 * stacks) + '% dmg)'); }
+    if (stacks > 0) { syn.dmgMult += 0.04 * stacks; syn.active.push('Wild synergy x' + stacks + ' +' + (4 * stacks) + '%'); }
     // Exhaustion surge: +10% per fully depleted pool
     const ex = exhaustedPools(run.pools).length;
-    if (ex > 0) { syn.dmgMult += 0.10 * ex; syn.active.push('Exhaustion surge x' + ex + ' (+' + (10 * ex) + '% dmg)'); }
+    if (ex > 0) { syn.dmgMult += 0.10 * ex; syn.active.push('Exhaustion surge x' + ex + ' +' + (10 * ex) + '%'); }
     return syn;
   }
 
@@ -331,8 +331,8 @@
     if (!anyPlayer) { b.over = true; b.result = 'defeat'; run.state = 'defeat'; }
     else if (!anyEnemy) {
       b.over = true; b.result = 'clear'; run.wave += 1;
-      // Post-wave recovery: revive fallen at 35%, heal survivors 25%
-      run.squad.forEach(u => { if (!u.alive) { u.alive = true; u.hp = Math.round(u.maxHp * 0.4); } else u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.3)); });
+      // Post-wave recovery: revive fallen at 50%, heal survivors 30%
+      run.squad.forEach(u => { if (!u.alive) { u.alive = true; u.hp = Math.round(u.maxHp * 0.5); } else u.hp = Math.min(u.maxHp, u.hp + Math.round(u.maxHp * 0.3)); });
       if (run.wave >= TOTAL_WAVES) run.state = 'victory';
       else { run.state = 'draft'; run.draftsRemaining = 2; }
     }
