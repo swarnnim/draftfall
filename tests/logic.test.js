@@ -95,7 +95,7 @@ t('off-pool stacks add +4% each, capped at 5', () => {
   assert.strictEqual(run.offPoolPicks, 5);
   assert.strictEqual(L.provenPool(run.pickHistory), 'wilds');
   const syn = L.computeSynergies(run);
-  assert.ok(syn.active.some(s => s.includes('Wild synergy x5')), syn.active.join(','));
+  assert.ok(syn.active.some(s => s.includes('Wild x5')), syn.active.join(','));
 });
 
 t('exhaustion surge adds +10% per depleted pool', () => {
@@ -103,7 +103,7 @@ t('exhaustion surge adds +10% per depleted pool', () => {
   ['embermage','embermage','embermage','frostadept','frostadept','stormcaller','novaplus','novaplus','manasurge','manasurge']
     .forEach(id => L.applyPick(run, id));
   const syn = L.computeSynergies(run);
-  assert.ok(syn.active.some(s => s.includes('Exhaustion surge x1')));
+  assert.ok(syn.active.some(s => s.includes('Surge x1')));
 });
 
 t('buff cards stack into multipliers and HP', () => {

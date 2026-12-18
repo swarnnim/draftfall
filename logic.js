@@ -119,20 +119,20 @@
       if (b.atkPct) syn.atkMult += b.atkPct;
       if (b.regen) syn.regen += b.regen;
     });
-    if (run.buffs.length) syn.active.push('Drafted blessings x' + run.buffs.length);
+    if (run.buffs.length) syn.active.push('Blessings x' + run.buffs.length);
 
     // Triad: at least one unit from every pool
     if (POOLS.every(p => unitPools[p] > 0)) { syn.dmgMult += 0.12; syn.active.push('Triad +12% dmg'); }
     // Focus: 3+ units from one pool -> that pool hits harder (per-unit, applied in battle)
     syn.focusPool = null;
     POOLS.forEach(p => { if ((unitPools[p] || 0) >= 3) syn.focusPool = p; });
-    if (syn.focusPool) syn.active.push('Focus: ' + syn.focusPool + ' +20% dmg');
+    if (syn.focusPool) syn.active.push('Focus ' + syn.focusPool + ' +20%');
     // Off-pool synergy stacks: +4% each, cap 5
     const stacks = Math.min(run.offPoolPicks, 5);
-    if (stacks > 0) { syn.dmgMult += 0.04 * stacks; syn.active.push('Wild synergy x' + stacks + ' +' + (4 * stacks) + '%'); }
+    if (stacks > 0) { syn.dmgMult += 0.04 * stacks; syn.active.push('Wild x' + stacks + ' +' + (4 * stacks) + '%'); }
     // Exhaustion surge: +10% per fully depleted pool
     const ex = exhaustedPools(run.pools).length;
-    if (ex > 0) { syn.dmgMult += 0.10 * ex; syn.active.push('Exhaustion surge x' + ex + ' +' + (10 * ex) + '%'); }
+    if (ex > 0) { syn.dmgMult += 0.10 * ex; syn.active.push('Surge x' + ex + ' +' + (10 * ex) + '%'); }
     return syn;
   }
 

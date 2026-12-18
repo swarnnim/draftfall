@@ -253,7 +253,8 @@
     if (!run || !run.battle) return;
     run.battle.events.forEach(ev => {
       if (ev.type === 'hit') {
-        floaters.push({ x: ev.x - 8 + (Math.random() * 36 - 18), y: ev.y + (Math.random() * 10 - 5), text: '-' + ev.amount, color: ev.nova ? '#ffb340' : (ev.side === 'player' ? '#ffd9a0' : '#ff8f98'), life: 0.8, big: !!ev.nova });
+        const jx = ev.nova ? 68 : 36, jy = ev.nova ? 28 : 10;
+        floaters.push({ x: ev.x - 8 + (Math.random() * jx - jx / 2), y: ev.y + (Math.random() * jy - jy / 2), text: '-' + ev.amount, color: ev.nova ? '#ffb340' : (ev.side === 'player' ? '#ffd9a0' : '#ff8f98'), life: 0.8, big: !!ev.nova });
         if (ev.ranged && ev.fromX !== undefined) tracers.push({ x1: ev.fromX, y1: ev.fromY, x2: ev.x, y2: ev.y + 18, life: 0.18, color: ev.nova ? '#ffb340' : '#cfe6ff' });
         SFX.hit();
       } else if (ev.type === 'heal') {

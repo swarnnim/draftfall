@@ -90,3 +90,37 @@ backtest below):
 
 Revised scores: Creativity 8, Depth 7, Fun 8 (boss now reachable, wall
 slightly kinder), Performance 9, Visual fidelity 7 (tofu + overlap fixes).
+
+## 18 Dec 2026 — round-2 re-playtest (3 runs) + spread experiment
+
+Round 2 (live, new build after a ~10-min Pages cache delay — cache-busting
+`?v=2` added to CSS/JS URLs): fixes 1 and 3 verified; floater jitter helps
+in normal combat but Nova numbers on a stacked cluster still overlap
+("125125"); synergy label stopped wrapping but truncated with ellipsis,
+hiding values. Best run reached wave 4 (first wave-3 clear); boss still
+unreached; wave 4 still a wall (~10 enemies focus-firing a 363 HP tank in
+~10s). 800px rendering still not verified live (DevTools unavailable in
+that window); layout is built to scale (`canvas width: 100%`, flex-wrap,
+max-widths).
+
+Fixes applied after round 2:
+
+- Synergy strings shortened further ("Blessings x3", "Focus vanguard +20%",
+  "Wild x5 +20%", "Surge x1 +10%") and label max-width 420 → 520px, so the
+  full line fits instead of truncating. Tests updated to the new strings.
+- Nova floaters get wider jitter (±34px x, ±14px y) than normal hits.
+- **Enemy target-spread experiment — tried and REVERTED.** Spreading enemy
+  fire across the 3 nearest targets fixed the burst-melt but trivialised
+  the game: greedy 94.3% even after retuning scaling up (hp 0.50 / dmg
+  0.34), still 83.3%. With spread, Mend + distributed damage made the sim
+  near-unlosable. Reverted to nearest-foe targeting and original scaling.
+  Final backtest: greedy 56.3%, focus 49.3%, random 31.7% — unchanged from
+  the round-1 tune. The wave 3–4 wall for first-time players is accepted:
+  a thoughtful player wins ~56% per the sim, runs last longer with the 50%
+  revive, and the boss is reachable; making it easier breaks the game.
+- Smoke test updated to strip `?v=` query strings when loading scripts.
+
+Final verified state (18 Dec ~10:50 IST): 19 logic tests green, smoke
+green, backtest greedy 56.3% / focus 49.3% / random 31.7%. Known remaining
+gaps: no boss screenshot (boss unreached in 8 live runs), 800px rendering
+not seen live, no healer enemy type, no meta-progression.

@@ -54,7 +54,7 @@ vm.createContext(sandbox);
 
 // --- Load scripts exactly as index.html does ---
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const srcs = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+const srcs = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1].split('?')[0]);
 assert.deepStrictEqual(srcs, ['logic.js', 'game.js'], 'index.html script order');
 srcs.forEach(s => {
   assert.ok(fs.existsSync(path.join(root, s)), s + ' exists');
